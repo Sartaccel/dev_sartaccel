@@ -235,21 +235,42 @@ h6,
     }
 }
 
-/*** sub-dropdown ***/
+/*** Sub Dropdown ***/
 .dropdown-submenu {
     position: relative;
 }
 
-.dropdown-submenu .submenu {
-    display: none;
-    position: absolute;
-    left: 100%;
-    top: 0;
-    margin-top: -1px;
+/* Desktop */
+@media (min-width: 992px) {
+    .dropdown-submenu .submenu {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: 100%;
+        min-width: 220px;
+        margin-top: -1px;
+    }
+
+    .dropdown-submenu:hover .submenu {
+        display: block;
+    }
 }
 
-.dropdown-submenu:hover .submenu {
-    display: block;
+/* Mobile */
+@media (max-width: 991px) {
+    .dropdown-submenu .submenu {
+        display: none;
+        position: static;
+        width: 100%;
+        padding-left: 15px;
+        box-shadow: none;
+        border: none;
+        background: transparent;
+    }
+
+    .dropdown-submenu.active .submenu {
+        display: block;
+    }
 }
 
 /*** Carousel ***/

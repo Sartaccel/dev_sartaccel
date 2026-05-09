@@ -293,3 +293,35 @@ function getResponse() {
 
     addMessage(response, "bot-message");
 }
+
+// sub-dropdown
+document.addEventListener("DOMContentLoaded", function () {
+
+    document.querySelectorAll(".team-toggle").forEach(item => {
+
+        item.addEventListener("click", function (e) {
+
+            if (window.innerWidth < 992) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                let parent = this.closest(".dropdown-submenu");
+
+                document.querySelectorAll(".dropdown-submenu").forEach(menu => {
+                    if (menu !== parent) {
+                        menu.classList.remove("active");
+                    }
+                });
+
+                parent.classList.toggle("active");
+            }
+        });
+    });
+
+    document.querySelectorAll(".submenu").forEach(menu => {
+        menu.addEventListener("click", function (e) {
+            e.stopPropagation();
+        });
+    });
+
+});
